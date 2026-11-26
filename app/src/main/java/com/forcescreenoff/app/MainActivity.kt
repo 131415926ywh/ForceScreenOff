@@ -168,12 +168,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupQuietPeriodControls() {
-        binding.switchQuietPeriod.isChecked = prefs.quietPeriodEnabled
-        binding.switchQuietPeriod.setOnCheckedChangeListener { _, isChecked ->
-            prefs.quietPeriodEnabled = isChecked
-            renderQuietPeriodState()
-            ForceScreenOffService.notifyConfigChanged()
-        }
+        binding.btnModeAllDay.setOnClickListener { setGuardMode(AppPrefs.MODE_ALL_DAY) }
+        binding.btnModeRange.setOnClickListener { setGuardMode(AppPrefs.MODE_RANGE) }
+        binding.btnModeOff.setOnClickListener { setGuardMode(AppPrefs.MODE_OFF) }
 
         binding.tvStartTime.setOnClickListener {
             showTimeWheelPicker(isStart = true)
@@ -183,19 +180,39 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun setGuardMode(mode: Int) {
+        prefs.guardMode = mode
+        renderQuietPeriodState()
+        ForceScreenOffService.notifyConfigChanged()
+    }
+
     private fun renderQuietPeriodState() {
-        val enabled = prefs.quietPeriodEnabled
+        val mode = prefs.guardMode
         val startText = prefs.formatMinutes(prefs.quietStartMinutes)
         val endText = prefs.formatMinutes(prefs.quietEndMinutes)
 
+        renderModeHighlights(mode)
         binding.tvStartTime.text = startText
         binding.tvEndTime.text = endText
-        binding.layoutQuietTimeRow.visibility = if (enabled) View.VISIBLE else View.GONE
-        binding.tvQuietSummary.text = if (enabled) {
-            "$startText 至 $endText 不自动息屏"
-        } else {
-            "已关闭"
+        binding.layoutQuietTimeRow.visibility = if (mode == AppPrefs.MODE_RANGE) View.VISIBLE else View.GONE
+        binding.tvQuietSummary.text = when (mode) {
+            AppPrefs.MODE_RANGE -> "$startText 至 $endText 不自动息屏"
+            AppPrefs.MODE_OFF -> "自动息屏已关闭"
+            else -> "无触摸即息屏，全天生效"
         }
+    }
+
+    private fun renderModeHighlights(mode: Int) {
+        val selected = R.drawable.bg_preset_selected
+        val unselected = R.drawable.bg_preset_unselected
+        val white = ContextCompat.getColor(this, R.color.white)
+        val primary = ContextCompat.getColor(this, R.color.ios_text_primary)
+        binding.btnModeAllDay.setBackgroundResource(if (mode == AppPrefs.MODE_ALL_DAY) selected else unselected)
+        binding.btnModeAllDay.setTextColor(if (mode == AppPrefs.MODE_ALL_DAY) white else primary)
+        binding.btnModeRange.setBackgroundResource(if (mode == AppPrefs.MODE_RANGE) selected else unselected)
+        binding.btnModeRange.setTextColor(if (mode == AppPrefs.MODE_RANGE) white else primary)
+        binding.btnModeOff.setBackgroundResource(if (mode == AppPrefs.MODE_OFF) selected else unselected)
+        binding.btnModeOff.setTextColor(if (mode == AppPrefs.MODE_OFF) white else primary)
     }
 
     private fun showTimeWheelPicker(isStart: Boolean) {

@@ -373,38 +373,68 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <LinearLayout
+                <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:text="免息屏时段"
+                    android:textColor="@color/ios_text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
                     <TextView
+                        android:id="@+id/btnModeAllDay"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="免息屏时段"
-                        android:textColor="@color/ios_text_primary"
-                        android:textSize="17sp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_preset_selected"
+                        android:gravity="center"
+                        android:paddingHorizontal="14dp"
+                        android:text="全天"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/tvQuietSummary"
+                        android:id="@+id/btnModeRange"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="07:00 至 21:00 不自动息屏"
-                        android:textColor="@color/ios_text_secondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
+                        android:layout_height="40dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_preset_unselected"
+                        android:gravity="center"
+                        android:paddingHorizontal="14dp"
+                        android:text="区间"
+                        android:textColor="@color/ios_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchQuietPeriod"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true"
-                    app:thumbTint="@color/white"
-                    app:trackTint="@color/ios_green" />
+                    <TextView
+                        android:id="@+id/btnModeOff"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_preset_unselected"
+                        android:gravity="center"
+                        android:paddingHorizontal="14dp"
+                        android:text="关闭"
+                        android:textColor="@color/ios_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvQuietSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="07:00 至 21:00 不自动息屏"
+                android:textColor="@color/ios_text_secondary"
+                android:textSize="13sp" />
 
             <LinearLayout
                 android:id="@+id/layoutQuietTimeRow"

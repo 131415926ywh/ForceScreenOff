@@ -84,6 +84,8 @@ class ForceScreenOffService : AccessibilityService() {
 
     private fun resetTimer() {
         cancelTimer()
+        if (prefs.guardMode == AppPrefs.MODE_OFF) return
+
         val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
         if (!pm.isInteractive) return
 
@@ -99,8 +101,8 @@ class ForceScreenOffService : AccessibilityService() {
         val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
         if (!pm.isInteractive) return
 
-        if (isInQuietPeriod()) {
-            // 处于不自动息屏时段，1 分钟后再检查
+        if (prefs.guardMode == AppPrefs.MODE_RANGE && isInQuietPeriod()) {
+            // 处于区间免息屏时段，1 分钟后再检查
             handler.postDelayed(lockRunnable, 60_000L)
             return
         }
@@ -109,7 +111,7 @@ class ForceScreenOffService : AccessibilityService() {
     }
 
     private fun isInQuietPeriod(): Boolean {
-        if (!prefs.quietPeriodEnabled) return false
+        if (prefs.guardMode != AppPrefs.MODE_RANGE) return false
         val cal = Calendar.getInstance()
         val nowMinutes = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
         return nowMinutes in prefs.quietStartMinutes until prefs.quietEndMinutes
