@@ -38,7 +38,7 @@
 
 ### 安装
 
-1. 从源码构建 APK（见下文「编译方式」），或直接安装 `app-debug.apk`；
+1. 直接下载 APK：[`apk/ForceScreenOff-v1.0.0-debug.apk`](apk/ForceScreenOff-v1.0.0-debug.apk)，传到手机安装；
 2. 打开应用，按引导开启三项权限：
    - **无障碍服务**（核心权限，本应用的锁屏能力来源）
    - **自启动**（防止后台被杀）
