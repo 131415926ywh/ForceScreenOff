@@ -194,7 +194,7 @@ class MainActivity : AppCompatActivity() {
         binding.tvQuietSummary.text = if (enabled) {
             "$startText 至 $endText 不自动息屏"
         } else {
-            "全天 24 小时生效"
+            "已关闭"
         }
     }
 
