@@ -4,6 +4,14 @@
   <img src="logo_512.png" width="128" alt="ForceScreenOff"/>
 </p>
 
+<p align="center">
+  <a href="apk/ForceScreenOff-v1.0.0-debug.apk"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20APK-v1.0.0%20%C2%B7%2011.6%20MB-007AFF?style=for-the-badge&logo=android" alt="下载 APK"/></a>
+</p>
+
+<p align="center">
+  <b><a href="apk/ForceScreenOff-v1.0.0-debug.apk">点击下载 APK</a></b>（Android 9+，免 Root）
+</p>
+
 > 深夜刷抖音睡着了，视频还在一条条自动播，屏幕亮到天亮——**OLED 烧屏、整夜耗电、机身发烫**。强制息屏专治这个问题：只认你的手，不认屏幕上的动静，超时无触摸直接锁屏。
 
 <p align="center">
