@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">强制息屏</string>
+    <string name="accessibility_service_description">用于监听屏幕长时间无操作并在设定时间到达后自动锁屏，保护电量与视力。</string>
+</resources>
